@@ -1,7 +1,26 @@
 # Ảnh sinh bằng AI
 
 - Model / công cụ:
-- Prompt (ghi các prompt đã dùng):
-- Số ảnh sinh ra:            Số ảnh giữ lại:
+  - Em dùng Google Flow để sinh 19 ảnh từ `g1_02` đến `g5_04` và Gemini Image Generation để sinh 3 ảnh `g1_01`, `g2_02`, `g4_01`
+  - Phần gán nhãn em dùng YOLOv8m chạy pre-label trước, lọc bỏ các box nhận nhầm táp-lô xe dashcam rồi mở lại bằng `scripts/label_ai.py` để kiểm tra
+- Prompt:
+  - G1, 4 ảnh trẻ em bước ra từ sau xe buýt đang đỗ: `Photorealistic 16:9 dashcam photo from inside a car, daytime, Vietnamese residential street, a child stepping out into the road from behind a parked city bus, no text, no bounding boxes`
+  - G2, 5 ảnh đêm mưa người băng qua đường: `Photorealistic 16:9 dashcam photo from inside a car, Hanoi street at night, heavy rain, pedestrian with raincoat or umbrella crossing the street, wet road reflections, car headlights, no text, no bounding boxes`
+  - G3, 4 ảnh ngõ hẹp ban ngày nhiều người và xe đỗ: `Photorealistic 16:9 dashcam photo from inside a car, daytime, narrow Vietnamese alley street, parked cars on the side, pedestrians walking, shopfronts, no text, no bounding boxes`
+  - G4, 5 ảnh sương mù hoặc ngược sáng: `Photorealistic 16:9 dashcam photo from inside a car, Vietnamese road in dense morning fog, bus and cars ahead, person standing on roadside, no text, no bounding boxes`
+  - G5, 4 ảnh giờ tan tầm đông đúc: `Photorealistic 16:9 dashcam photo from inside a car, late afternoon, crowded Vietnamese city street at rush hour, city buses, cars, motorbike riders, pedestrians, no text, no bounding boxes`
+- Số ảnh sinh ra: 22    Số ảnh giữ lại: 22
+  - Các ảnh đều đúng góc nhìn dashcam, người và xe không bị biến dạng nặng nên em giữ hết
 - Lỗi thường gặp ở ảnh AI:
+  - Chữ trên biển hiệu, biển số xe và bảng đèn LED đầu xe buýt bị nhòe hoặc ra ký tự lạ không đọc được
+  - Góc dưới bên phải nhiều ảnh vẫn dính logo ngôi sao nhỏ hoặc chữ `AI`, phần táp-lô và cần gạt nước ở vài ảnh cùng đợt trông khá giống nhau
+  - Ở mấy ảnh giờ tan tầm đông người, các nhân vật ở xa hoặc bị che một phần có mặt và tay chân hơi bệt
+  - Phần nắp ca-pô dưới đáy ảnh dễ làm model pre-label nhận nhầm thành `car`
 - So với ảnh CARLA, ảnh AI hơn gì và kém gì:
+  - Điểm hơn:
+    - Ảnh AI nhìn thật hơn nhiều, ánh sáng, hạt mưa trên kính, sương mù và đèn phản chiếu xuống mặt đường rất tự nhiên
+    - Ảnh vẽ đúng khung cảnh Việt Nam với ngõ nhỏ, xe máy, áo mưa, nón lá, dây điện và hàng quán
+    - Bổ sung đủ mấy tình huống hiếm mà CARLA thiếu, không bị lỗi xe leo vỉa hè hay cây xuyên thân xe
+  - Điểm kém:
+    - Ảnh AI không có sẵn nhãn ground-truth như box, mask hay visibility nên em phải tự gán nhãn và kiểm tra lại từng ảnh
+    - Không chỉnh chính xác được khoảng cách, góc camera hay tọa độ 3D, cũng không tạo được chuỗi nhiều frame liên tiếp như mô phỏng
